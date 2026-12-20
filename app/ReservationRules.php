@@ -9,13 +9,16 @@ use DateTimeImmutable;
  */
 class ReservationRules
 {
-    // KARI(Q-001): 予約できる時間の単位が分からないので、ひとまず 30 分刻みにしている
-    public const SLOT_MINUTES = 30;
+    // ---- 時間の決まり ----
+
+    public const SLOT_LENGTH_MINUTES = 30;
 
     // KARI(Q-002): 営業時間を聞いていないので、ひとまず 9 時〜18 時にしている
     public const OPEN_HOUR = 9;
 
     public const CLOSE_HOUR = 18;
+
+    // ---- 予約の数と期間の決まり ----
 
     // KARI(Q-003): 何日先まで予約できるか分からないので、ひとまず 30 日先までにしている
     public const MAX_DAYS_AHEAD = 30;
@@ -32,8 +35,8 @@ class ReservationRules
     {
         $errors = [];
 
-        if ($reservation->minutes() % self::SLOT_MINUTES !== 0) {
-            $errors[] = self::SLOT_MINUTES.' 分単位で予約してください。';
+        if ($reservation->minutes() % self::SLOT_LENGTH_MINUTES !== 0) {
+            $errors[] = self::SLOT_LENGTH_MINUTES.' 分単位で予約してください。';
         }
 
         $startHour = (int) $reservation->startsAt->format('G');

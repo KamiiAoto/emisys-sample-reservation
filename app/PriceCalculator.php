@@ -7,10 +7,12 @@ namespace Sample\ReservationApp;
  */
 class PriceCalculator
 {
+    private const YEN_PER_HOUR = 1000;
+
     public function price(Reservation $reservation): int
     {
         // KARI(Q-006): 料金表をもらっていないので、ひとまず全部屋 1 時間 1,000 円（税込み）にしている
-        $yenPerHour = 1000;
+        $yenPerHour = self::YEN_PER_HOUR;
 
         return (int) ceil($reservation->minutes() / 60 * $yenPerHour);
     }
