@@ -9,8 +9,7 @@ use DateTimeImmutable;
  */
 class ReservationRules
 {
-    // KARI(Q-001): 予約できる時間の単位が分からないので、ひとまず 30 分刻みにしている
-    public const SLOT_MINUTES = 30;
+    public const SLOT_MINUTES = 15;
 
     // KARI(Q-002): 営業時間を聞いていないので、ひとまず 9 時〜18 時にしている
     public const OPEN_HOUR = 9;
